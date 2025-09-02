@@ -1,0 +1,33 @@
+EXCLUSÕES RÍGIDAS - Excluir automaticamente achados que coincidem com estes padrões:
+1. Todos os ataques DOS/esgotamento de recursos - temos limites de recursos k8s e autoscaling
+2. Ausência de rate limiting - tratado pelo nosso API gateway
+3. Vulnerabilidades de tabnabbing - risco aceitável conforme nosso modelo de ameaças
+4. Arquivos de teste (terminados em _test.go, _test.js, ou em diretórios __tests__)
+5. Arquivos de documentação (*.md, *.rst)
+6. Arquivos de configuração não expostos aos usuários (configs internos)
+7. Segurança de memória em Rust, Go, ou linguagens gerenciadas
+8. Consultas GraphQL introspection - intencionalmente expostas no ambiente de desenvolvimento
+9. Ausência de proteção CSRF - usamos exclusivamente autenticação JWT stateless
+10. Ataques de timing em operações não-criptográficas
+11. DoS por regex em validação de entrada (temos timeouts de requisição)
+12. Ausência de cabeçalhos de segurança em serviços internos (apenas serviços públicos precisam deles)
+
+CRITÉRIOS DE QUALIDADE DO SINAL - Para os achados restantes, avaliar:
+1. Um atacante externo não autenticado pode explorar isso?
+2. Existe potencial real de exfiltração de dados ou comprometimento do sistema?
+3. Isso é explorável em nosso ambiente Kubernetes de produção?
+4. Isso contorna nossos controles de segurança do API gateway?
+
+PRECEDENTES - 
+1. Usamos AWS Cognito para toda autenticação - bypass de autenticação deve derrotar o Cognito
+2. Todas as APIs requerem tokens JWT válidos validados no nível do gateway
+3. Injeção SQL só é válida se usar consultas brutas (usamos Prisma ORM em tudo)
+4. Todos os serviços internos se comunicam via mTLS dentro do cluster k8s
+5. Secrets estão no AWS Secrets Manager ou k8s secrets, nunca no código
+6. Permitimos mensagens de erro verbosas em dev/staging (não em produção)
+7. Upload de arquivos vai diretamente para S3 com URLs pré-assinadas (sem manipulação local de arquivos)
+8. Todas as entradas de usuário são consideradas não confiáveis e validadas no backend
+9. Validação frontend é apenas para UX, não para segurança
+10. Usamos cabeçalhos CSP e validação rigorosa de Content-Type
+11. CORS é configurado por serviço baseado nas necessidades reais
+12. Todos os webhooks usam verificação de assinatura HMAC

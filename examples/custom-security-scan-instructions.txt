@@ -1,0 +1,20 @@
+**Verificações Específicas de Conformidade:**
+- Lacunas na implementação do Artigo 17 do LGPD/GDPR "Direito ao Apagamento"
+- Violações de criptografia em repouso de dados PHI (HIPAA)
+- Retenção de dados de cartão de crédito além dos períodos permitidos (PCI DSS)
+- Capacidades de adulteração ou exclusão de trilhas de auditoria (SOC2)
+- Vulnerabilidades em APIs de portabilidade de dados (CCPA/LGPD)
+
+**Segurança para Serviços Financeiros:**
+- Ataques de replay em transações no processamento de pagamentos
+- Vulnerabilidades de duplo gasto em sistemas de livro-razão
+- Manipulação de cálculo de juros através de ataques de timing
+- Adulteração de dados de relatórios regulatórios
+- Mecanismos de bypass do Conheça Seu Cliente (KYC)
+
+**Específico para E-commerce:**
+- Manipulação do carrinho de compras para alteração de preços
+- Condições de corrida no estoque permitindo venda excessiva
+- Exploits de empilhamento de cupons/descontos
+- Manipulação de rastreamento de afiliados
+- Bypass de autenticação do sistema de avaliações
